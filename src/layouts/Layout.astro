@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/pixelify-sans';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/desktop.css';
 import '../styles/wallpapers.css';
 
@@ -24,6 +25,7 @@ const { title, description } = Astro.props;
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<Analytics />
 		<!-- Windows only behave like windows once scripts run; until then the page is a plain document.
 		     The saved wallpaper is applied here too, before anything is painted. -->
 		<script is:inline>
