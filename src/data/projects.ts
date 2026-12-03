@@ -15,6 +15,10 @@ import keepItShortIcon from '../assets/projects/keep-it-short-icon.png';
 import keepItShortShare from '../assets/projects/keep-it-short-share.png';
 import webmarkIcon from '../assets/projects/webmark-icon.png';
 import webmarkLine from '../assets/projects/webmark-line.png';
+import happyRideIcon from '../assets/projects/happy-ride-icon.png';
+import happyRide1 from '../assets/projects/happy-ride-1.jpg';
+import happyRide2 from '../assets/projects/happy-ride-2.jpg';
+import happyRide3 from '../assets/projects/happy-ride-3.jpg';
 
 export interface ProjectLink {
   label: string;
@@ -189,6 +193,37 @@ export const projects: Project[] = [
     icon: { src: webmarkIcon, tile: '#ffffff', inset: true },
     shots: [{ src: webmarkLine, alt: 'Webmark in Chrome: a blue line across an article marks where reading stopped, with the date beside it' }],
     shotShape: 'wide',
+  },
+  {
+    id: 'happy-ride',
+    name: 'Happy Ride',
+    tagline: 'Dodge the city on two wheels.',
+    short: 'A pixel-art arcade game about riding a bike.',
+    platform: 'iPhone, iPad, Mac & Apple TV',
+    year: '2026',
+    status: 'Live on the App Store',
+    about: [
+      'Happy Ride is a pixel-art arcade game about the oldest city adventure there is: getting somewhere by bike. Steer left, steer right, and ring your bell. The street does the rest.',
+      'People cross while looking at their phones, drivers honk, and there is always an open manhole. Ring the bell and most of them move. Most of them.',
+    ],
+    features: [
+      'Seven places, from a city at sunset to the highway at midnight',
+      'Seven bikes that each ride differently, four looks and four bells',
+      'A 16-bit style tune for every place',
+      'Plays with touch, a keyboard or a game controller',
+      'Game Center leaderboards and achievements',
+      'English and Spanish. No ads, nothing to buy',
+    ],
+    links: [
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/happy-ride-arcade/id6833126335' },
+    ],
+    icon: { src: happyRideIcon },
+    shots: [
+      { src: happyRide1, alt: 'Happy Ride on iPhone: a cyclist rides down a green bike lane toward a city sunset' },
+      { src: happyRide2, alt: 'Happy Ride on iPhone: a honking car and a delivery rider crowd the lane on a rough street' },
+      { src: happyRide3, alt: 'Happy Ride on iPhone: the garage, choosing a bike, clothes, place and bell' },
+    ],
+    shotShape: 'phone',
   },
 ];
 
