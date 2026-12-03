@@ -12,7 +12,17 @@ import { wallpapers } from '../data/wallpapers';
 
 const herdCount = projects.length + 1;
 const description =
-	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark and a paper snowflake maker you can use right here.';
+	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark, Happy Ride and a paper snowflake maker you can use right here.';
+
+// The desktop has its own order: the apps run down the first column and Home
+// starts the second (see `.icons-left > [data-icon='home']`). A project
+// missing from this list follows the ones that are named.
+const desktopOrder = ['happy-places', 'mini-briefs', 'keep-it-short', snowcut.id, 'dine', 'webmark', 'happy-ride'];
+const place = (id: string) => (desktopOrder.includes(id) ? desktopOrder.indexOf(id) : desktopOrder.length);
+const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
+	.map((id, i) => ({ id, i }))
+	.sort((a, b) => place(a.id) - place(b.id) || a.i - b.i)
+	.map(({ id }) => projects.find((p) => p.id === id));
 ---
 
 <Layout title="Little Cow Club — Moooooooooooooooooooo" description={description}>
@@ -90,21 +100,24 @@ const description =
 				</a>
 			</li>
 			{
-				projects.map((p) => (
-					<li data-icon={p.id}>
-						<a class="dicon" href={`#${p.id}`} data-open={p.id} draggable="false">
-							<span class="dicon-art"><AppIcon image={p.icon} /></span>
-							<span class="dicon-label">{p.name}</span>
-						</a>
-					</li>
-				))
+				desktopIcons.map((p) =>
+					p ? (
+						<li data-icon={p.id}>
+							<a class="dicon" href={`#${p.id}`} data-open={p.id} draggable="false">
+								<span class="dicon-art"><AppIcon image={p.icon} /></span>
+								<span class="dicon-label">{p.name}</span>
+							</a>
+						</li>
+					) : (
+						<li data-icon={snowcut.id}>
+							<a class="dicon" href={`#${snowcut.id}`} data-open={snowcut.id} draggable="false">
+								<span class="dicon-art"><AppIcon snowcut /></span>
+								<span class="dicon-label">{snowcut.name}</span>
+							</a>
+						</li>
+					),
+				)
 			}
-			<li data-icon={snowcut.id}>
-				<a class="dicon" href={`#${snowcut.id}`} data-open={snowcut.id} draggable="false">
-					<span class="dicon-art"><AppIcon snowcut /></span>
-					<span class="dicon-label">{snowcut.name}</span>
-				</a>
-			</li>
 		</ul>
 		<ul class="icons icons-right" data-icons="right">
 			<li data-icon="about">

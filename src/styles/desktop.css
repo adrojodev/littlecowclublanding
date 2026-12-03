@@ -145,6 +145,8 @@ a { color: inherit; }
   margin: 0; padding: 0; list-style: none;
 }
 .icons-left { left: 4px; }
+/* Home heads the second column, beside the column of apps. */
+.icons-left > [data-icon='home'] { grid-column: 2; grid-row: 1; }
 .icons-right { right: 4px; direction: rtl; }
 .icons-right > * { direction: ltr; }
 
@@ -457,6 +459,7 @@ html:not(.js) .shots-nav { display: none; }
     grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); direction: ltr;
   }
   .icons-right { top: auto; bottom: calc(var(--pasture) + 40px); }
+  .icons-left > [data-icon='home'] { grid-column: auto; grid-row: auto; }
   .dicon { width: auto; }
   html.is-arranging .menu + .menu { display: none; } /* room for Done */
   html.js .win { inset: 0 !important; width: auto !important; height: auto !important; min-width: 0; border-width: 3px 0 0; box-shadow: none; }
