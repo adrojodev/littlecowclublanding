@@ -437,15 +437,18 @@ function pitchText(form: HTMLFormElement): { subject: string; body: string } {
   const data = new FormData(form);
   const field = (name: string) => String(data.get(name) ?? '').trim();
   const name = field('name');
+  const kind = field('kind') || 'An idea to build';
   const lines = [
+    `Bringing: ${kind}`,
     `Name: ${name}`,
     `Email: ${field('email')}`,
+    `Company: ${field('company') || '-'}`,
     `Runs on: ${field('platform')}`,
     `Budget: ${field('budget') || '-'}`,
     `Timing: ${field('timing') || '-'}`,
     `Links: ${field('links') || '-'}`,
     '',
-    'The idea:',
+    kind === 'A problem to solve' ? 'The problem:' : 'The idea:',
     field('idea'),
   ];
   return { subject: `Project pitch${name ? ` from ${name}` : ''}`, body: lines.join('\n') };

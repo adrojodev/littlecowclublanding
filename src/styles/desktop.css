@@ -430,6 +430,17 @@ html:not(.js) .shots-nav { display: none; }
   display: grid; place-items: center; width: 28px; height: 28px;
   font: 700 16px/1 var(--font-pixel); color: #fff; background: var(--moored); border: 3px solid var(--ink);
 }
+.pitch-kind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; border: 0; }
+.pitch-kind legend { grid-column: 1 / -1; padding: 0; margin-bottom: 8px; font: 500 16px/1 var(--font-pixel); color: var(--muted); }
+.kind-pick { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; cursor: pointer; background: var(--cream); border: 3px solid var(--line); }
+.kind-pick:has(input:checked) { background: #fff; border-color: var(--ink); box-shadow: 4px 4px 0 var(--moored); }
+.kind-pick input {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 20px; height: 20px; margin: 2px 0 0; cursor: pointer;
+  background: #fff; border: 3px solid var(--ink);
+}
+.kind-pick input:checked { background: var(--moored); box-shadow: inset 0 0 0 3px #fff; }
+.kind-pick span { font-size: 16px; line-height: 1.25; color: var(--muted); }
+.kind-pick strong { display: block; margin-bottom: 2px; font: 600 19px/1.1 var(--font-pixel); color: var(--ink); }
 .pitch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-bottom: 20px; }
 .field { display: grid; gap: 6px; }
 .field-wide { grid-column: 1 / -1; }
@@ -476,7 +487,7 @@ html:not(.js) .shots-nav { display: none; }
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .scene { max-width: 300px; aspect-ratio: 5 / 3; }
   .herd { grid-template-columns: minmax(0, 1fr); }
-  .pitch-cols, .pitch-grid { grid-template-columns: minmax(0, 1fr); }
+  .pitch-cols, .pitch-grid, .pitch-kind { grid-template-columns: minmax(0, 1fr); }
   .pitch-strip { grid-template-columns: 52px minmax(0, 1fr); }
   .pitch-strip .btn { display: none; }
   .proj { grid-template-columns: minmax(0, 1fr); }

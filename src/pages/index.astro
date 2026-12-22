@@ -12,7 +12,7 @@ import { wallpapers } from '../data/wallpapers';
 
 const herdCount = projects.length + 1;
 const description =
-	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark, Happy Ride and a paper snowflake maker you can use right here. Got an idea for an app? Pitch it to us.';
+	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark, Happy Ride and a paper snowflake maker you can use right here. Got an idea for an app, or a problem your company needs solved? Pitch it to us.';
 
 // The desktop has its own order: the apps run down the first column and Home
 // starts the second (see `.icons-left > [data-icon='home']`). A project
@@ -165,7 +165,7 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 						<span class="eyebrow">A very small software company</span>
 						<h1 class="home-title">Little Cow <span>Club</span></h1>
 						<p class="home-lede">We make small, friendly software. Some of it is for the news, some for money, and one of them cuts snowflakes.</p>
-						<p class="home-lede home-lede-2">Got an idea for an app? Pitch it. If it catches our eye, we build it for you.</p>
+						<p class="home-lede home-lede-2">Got an idea for an app, or a problem your company needs solved? Pitch it. If it catches our eye, we build it for you.</p>
 						<div class="actions">
 							<a class="btn" href="#pitch" data-open="pitch">Pitch a project</a>
 							<a class="btn btn-quiet" href="#about" data-open="about">About the club</a>
@@ -212,8 +212,8 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 				<a class="pitch-strip" href="#pitch" data-open="pitch">
 					<span class="dicon-art"><AppIcon sprite="idea" /></span>
 					<span>
-						<span class="pitch-strip-title">Have an app in mind?</span>
-						<span class="pitch-strip-sub">Tell us what you want built. We read every pitch and pick the ones we fall for.</span>
+						<span class="pitch-strip-title">Have an idea or a problem to solve?</span>
+						<span class="pitch-strip-sub">Bring us an app you want built or a problem your business needs solved. We read every pitch and pick the ones we fall for.</span>
 					</span>
 					<span class="btn btn-sm">Pitch us</span>
 				</a>
@@ -304,14 +304,14 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 			<AppIcon slot="icon" sprite="idea" />
 			<div class="doc pitch">
 				<span class="eyebrow">Commissions</span>
-				<h2 class="pitch-title">Got a cool idea? Pitch it to the herd.</h2>
-				<p class="pitch-lede">We build software for other people too, but only the projects that catch our eye. Tell us about yours: we look at every pitch, decide if it is one for us, and if it is, we make you an offer.</p>
+				<h2 class="pitch-title">Got a cool idea, or a problem to solve? Bring it to the herd.</h2>
+				<p class="pitch-lede">We build software for people and companies too. Come with an idea you want built, or with a problem in your business that software could fix, and we work out the rest. We only take the projects that catch our eye: we look at every pitch, decide if it is one for us, and if it is, we make you an offer.</p>
 
 				<div class="pitch-cols">
 					<section>
 						<h3>How it works</h3>
 						<ol class="pitch-steps">
-							<li><span>1</span>You tell us the idea, what you can spend and when you need it.</li>
+							<li><span>1</span>You tell us the idea or the problem, what you can spend and when you need it.</li>
 							<li><span>2</span>We read it and decide if it is a project for the club.</li>
 							<li><span>3</span>If it is, we reply with a quote to build it.</li>
 						</ol>
@@ -324,6 +324,7 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 							<li>iPhone, iPad, Mac, Apple TV and the web</li>
 							<li>Playful things: games, toys and pixel art</li>
 							<li>Tools that give people their time back</li>
+							<li>Real problems a business needs solved with software</li>
 						</ul>
 					</section>
 				</div>
@@ -331,6 +332,17 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 				<hr class="rule" />
 
 				<form class="pitch-form" action={`mailto:${contact.email}`} method="get" data-pitch data-to={contact.email}>
+					<fieldset class="pitch-kind">
+						<legend>What are you bringing?</legend>
+						<label class="kind-pick">
+							<input type="radio" name="kind" value="An idea to build" checked />
+							<span><strong>An idea</strong> An app or tool you want built</span>
+						</label>
+						<label class="kind-pick">
+							<input type="radio" name="kind" value="A problem to solve" />
+							<span><strong>A problem</strong> Something in your business that software could fix</span>
+						</label>
+					</fieldset>
 					<div class="pitch-grid">
 						<label class="field">
 							<span>Your name</span>
@@ -341,8 +353,12 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 							<input name="email" type="email" autocomplete="email" required />
 						</label>
 						<label class="field field-wide">
-							<span>The idea</span>
-							<textarea name="idea" required placeholder="What should it do, and who is it for?"></textarea>
+							<span>Company <small>(optional)</small></span>
+							<input name="company" type="text" autocomplete="organization" />
+						</label>
+						<label class="field field-wide">
+							<span>The idea or the problem</span>
+							<textarea name="idea" required placeholder="What should it do? Or what is getting in the way today, and who does it affect?"></textarea>
 						</label>
 						<label class="field">
 							<span>Where should it run?</span>
@@ -392,7 +408,7 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 				<p>We make small apps and look after them. Each one does a single job and tries to be pleasant while doing it.</p>
 				<p>We care about a good interface: the typography, the interactions, and the small decisions that make a product feel right.</p>
 				<p>We set the product direction, work with AI coding agents on design and implementation, and keep reviewing and refining until the result feels worth using.</p>
-				<p>We also build for other people, when a project catches our eye.</p>
+				<p>We also build for other people and companies, from a new idea or from a problem that needs solving, when the project catches our eye.</p>
 				<ul class="linklist">
 					<li><a class="btn" href="#pitch" data-open="pitch">Pitch a project</a></li>
 					<li><a class="btn btn-quiet" href="#contact" data-open="contact">Contact us!</a></li>
