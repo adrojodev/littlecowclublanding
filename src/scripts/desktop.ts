@@ -430,6 +430,51 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => 
   });
 });
 
+// ---------- pitch a project ------------------------------------------------
+// No backend: the pitch becomes a mail draft in the visitor's own app.
+
+function pitchText(form: HTMLFormElement): { subject: string; body: string } {
+  const data = new FormData(form);
+  const field = (name: string) => String(data.get(name) ?? '').trim();
+  const name = field('name');
+  const kind = field('kind') || 'An idea to build';
+  const lines = [
+    `Bringing: ${kind}`,
+    `Name: ${name}`,
+    `Email: ${field('email')}`,
+    `Company: ${field('company') || '-'}`,
+    `Runs on: ${field('platform')}`,
+    `Budget: ${field('budget') || '-'}`,
+    `Timing: ${field('timing') || '-'}`,
+    `Links: ${field('links') || '-'}`,
+    '',
+    kind === 'A problem to solve' ? 'The problem:' : 'The idea:',
+    field('idea'),
+  ];
+  return { subject: `Project pitch${name ? ` from ${name}` : ''}`, body: lines.join('\n') };
+}
+
+document.querySelectorAll<HTMLFormElement>('[data-pitch]').forEach((form) => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { subject, body } = pitchText(form);
+    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  const copy = form.querySelector<HTMLButtonElement>('[data-pitch-copy]');
+  copy?.addEventListener('click', async () => {
+    const label = copy.textContent;
+    const { subject, body } = pitchText(form);
+    try {
+      await navigator.clipboard.writeText(`To: ${form.dataset.to}\nSubject: ${subject}\n\n${body}`);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Could not copy';
+    }
+    window.setTimeout(() => (copy.textContent = label), 1800);
+  });
+});
+
 // ---------- Snowcut loads the first time its window opens -----------------
 
 const snowWin = document.querySelector<HTMLElement>('[data-snowcut]')?.closest<HTMLElement>('[data-win]');

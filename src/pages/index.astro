@@ -12,7 +12,7 @@ import { wallpapers } from '../data/wallpapers';
 
 const herdCount = projects.length + 1;
 const description =
-	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark, Happy Ride and a paper snowflake maker you can use right here.';
+	'Little Cow Club is a very small software company. We make Mini Briefs, Dine, Happy Places, Keep it short, Webmark, Happy Ride and a paper snowflake maker you can use right here. Got an idea for an app, or a problem your company needs solved? Pitch it to us.';
 
 // The desktop has its own order: the apps run down the first column and Home
 // starts the second (see `.icons-left > [data-icon='home']`). A project
@@ -40,6 +40,7 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 				<div class="menu-panel" id="menu-club" data-menu-panel hidden>
 					<a class="menu-row" href="#home" data-open="home">Home</a>
 					<a class="menu-row" href="#about" data-open="about">About the club</a>
+					<a class="menu-row" href="#pitch" data-open="pitch">Pitch a project</a>
 					<a class="menu-row" href="#contact" data-open="contact">Contact</a>
 					<a class="menu-row" href="#settings" data-open="settings">Settings</a>
 					<hr class="menu-sep" />
@@ -79,12 +80,13 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 			</div>
 
 			<a class="menubar-item menubar-hide-sm" href="#about" data-open="about">About</a>
+			<a class="menubar-item menubar-hide-sm" href="#pitch" data-open="pitch">Pitch a project</a>
 			<a class="menubar-item menubar-hide-sm" href="#contact" data-open="contact">Contact</a>
 		</nav>
 
 		<div class="menubar-right">
 			<time class="menubar-clock menubar-hide-sm" data-clock></time>
-			<a class="btn btn-sm" href="#contact" data-open="contact">Contact us!</a>
+			<a class="btn btn-sm" href="#pitch" data-open="pitch">Pitch us!</a>
 		</div>
 		<!-- Shown while the icons wiggle (phones: press and hold an icon). -->
 		<button type="button" class="btn btn-sm" data-icons-done hidden>Done</button>
@@ -120,6 +122,12 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 			}
 		</ul>
 		<ul class="icons icons-right" data-icons="right">
+			<li data-icon="pitch">
+				<a class="dicon" href="#pitch" data-open="pitch" draggable="false">
+					<span class="dicon-art"><AppIcon sprite="idea" /></span>
+					<span class="dicon-label">Pitch us</span>
+				</a>
+			</li>
 			<li data-icon="about">
 				<a class="dicon" href="#about" data-open="about" draggable="false">
 					<span class="dicon-art"><AppIcon sprite="cowface" /></span>
@@ -157,8 +165,9 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 						<span class="eyebrow">A very small software company</span>
 						<h1 class="home-title">Little Cow <span>Club</span></h1>
 						<p class="home-lede">We make small, friendly software. Some of it is for the news, some for money, and one of them cuts snowflakes.</p>
+						<p class="home-lede home-lede-2">Got an idea for an app, or a problem your company needs solved? Pitch it. If it catches our eye, we build it for you.</p>
 						<div class="actions">
-							<a class="btn" href="#contact" data-open="contact">Contact us!</a>
+							<a class="btn" href="#pitch" data-open="pitch">Pitch a project</a>
 							<a class="btn btn-quiet" href="#about" data-open="about">About the club</a>
 						</div>
 					</div>
@@ -197,6 +206,17 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 						</a>
 					</li>
 				</ul>
+
+				<hr class="rule" />
+
+				<a class="pitch-strip" href="#pitch" data-open="pitch">
+					<span class="dicon-art"><AppIcon sprite="idea" /></span>
+					<span>
+						<span class="pitch-strip-title">Have an idea or a problem to solve?</span>
+						<span class="pitch-strip-sub">Bring us an app you want built or a problem your business needs solved. We read every pitch and pick the ones we fall for.</span>
+					</span>
+					<span class="btn btn-sm">Pitch us</span>
+				</a>
 
 				<hr class="rule" />
 
@@ -280,6 +300,99 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 			</noscript>
 		</Window>
 
+		<Window id="pitch" title="Pitch a project" width={820} height={760}>
+			<AppIcon slot="icon" sprite="idea" />
+			<div class="doc pitch">
+				<span class="eyebrow">Commissions</span>
+				<h2 class="pitch-title">Got a cool idea, or a problem to solve? Bring it to the herd.</h2>
+				<p class="pitch-lede">We build software for people and companies too. Come with an idea you want built, or with a problem in your business that software could fix, and we work out the rest. We only take the projects that catch our eye: we look at every pitch, decide if it is one for us, and if it is, we make you an offer.</p>
+
+				<div class="pitch-cols">
+					<section>
+						<h3>How it works</h3>
+						<ol class="pitch-steps">
+							<li><span>1</span>You tell us the idea or the problem, what you can spend and when you need it.</li>
+							<li><span>2</span>We read it and decide if it is a project for the club.</li>
+							<li><span>3</span>If it is, we reply with a quote to build it.</li>
+						</ol>
+					</section>
+					<section>
+						<!-- DRAFT for Rojo: based on the herd. Edit to say what really catches your eye. -->
+						<h3>What catches our eye</h3>
+						<ul class="ticks">
+							<li>Small apps that do one job well</li>
+							<li>iPhone, iPad, Mac, Apple TV and the web</li>
+							<li>Playful things: games, toys and pixel art</li>
+							<li>Tools that give people their time back</li>
+							<li>Real problems a business needs solved with software</li>
+						</ul>
+					</section>
+				</div>
+
+				<hr class="rule" />
+
+				<form class="pitch-form" action={`mailto:${contact.email}`} method="get" data-pitch data-to={contact.email}>
+					<fieldset class="pitch-kind">
+						<legend>What are you bringing?</legend>
+						<label class="kind-pick">
+							<input type="radio" name="kind" value="An idea to build" checked />
+							<span><strong>An idea</strong> An app or tool you want built</span>
+						</label>
+						<label class="kind-pick">
+							<input type="radio" name="kind" value="A problem to solve" />
+							<span><strong>A problem</strong> Something in your business that software could fix</span>
+						</label>
+					</fieldset>
+					<div class="pitch-grid">
+						<label class="field">
+							<span>Your name</span>
+							<input name="name" type="text" autocomplete="name" required />
+						</label>
+						<label class="field">
+							<span>Your email</span>
+							<input name="email" type="email" autocomplete="email" required />
+						</label>
+						<label class="field field-wide">
+							<span>Company <small>(optional)</small></span>
+							<input name="company" type="text" autocomplete="organization" />
+						</label>
+						<label class="field field-wide">
+							<span>The idea or the problem</span>
+							<textarea name="idea" required placeholder="What should it do? Or what is getting in the way today, and who does it affect?"></textarea>
+						</label>
+						<label class="field">
+							<span>Where should it run?</span>
+							<select name="platform">
+								<option>iPhone or iPad</option>
+								<option>Mac</option>
+								<option>Apple TV</option>
+								<option>The web</option>
+								<option>More than one of these</option>
+								<option selected>Not sure yet</option>
+							</select>
+						</label>
+						<label class="field">
+							<span>Budget</span>
+							<input name="budget" type="text" placeholder="A rough range is fine" />
+						</label>
+						<label class="field">
+							<span>When do you need it?</span>
+							<input name="timing" type="text" placeholder="A date, a season, or no rush" />
+						</label>
+						<label class="field">
+							<span>Links <small>(optional)</small></span>
+							<input name="links" type="text" placeholder="Sketches, references, a site" />
+						</label>
+					</div>
+					<div class="actions pitch-actions">
+						<button type="submit" class="btn">Send the pitch</button>
+						<button type="button" class="btn btn-quiet" data-pitch-copy>Copy the pitch</button>
+					</div>
+					<p class="mail-hint">Nothing is sent from this page. The button opens the pitch as a draft in your own mail app, addressed to {contact.email}.</p>
+				</form>
+			</div>
+		</Window>
+
 		<Window id="about" title="About" width={600} height={540}>
 			<AppIcon slot="icon" sprite="cowface" />
 			<div class="doc">
@@ -295,8 +408,10 @@ const desktopIcons = [...projects.map((p) => p.id), snowcut.id]
 				<p>We make small apps and look after them. Each one does a single job and tries to be pleasant while doing it.</p>
 				<p>We care about a good interface: the typography, the interactions, and the small decisions that make a product feel right.</p>
 				<p>We set the product direction, work with AI coding agents on design and implementation, and keep reviewing and refining until the result feels worth using.</p>
+				<p>We also build for other people and companies, from a new idea or from a problem that needs solving, when the project catches our eye.</p>
 				<ul class="linklist">
-					<li><a class="btn" href="#contact" data-open="contact">Contact us!</a></li>
+					<li><a class="btn" href="#pitch" data-open="pitch">Pitch a project</a></li>
+					<li><a class="btn btn-quiet" href="#contact" data-open="contact">Contact us!</a></li>
 					<li><a class="btn btn-quiet" href="#home" data-open="home">See the herd</a></li>
 				</ul>
 			</div>
