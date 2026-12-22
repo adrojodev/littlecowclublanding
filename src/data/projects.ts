@@ -236,5 +236,5 @@ export const snowcut = {
 };
 
 export const contact = {
-  email: 'ad_rojo@outlook.com',
+  email: 'hola@littlecow.club',
 };
